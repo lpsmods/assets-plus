@@ -1,4 +1,4 @@
-// Just configuration for Minecraft Bedrock Resource Pack
+// Just configuration for the Minecraft Bedrock resource pack
 import { parallel, series, task } from "just-scripts";
 import {
   cleanTask,
@@ -9,56 +9,60 @@ import {
   DEFAULT_CLEAN_DIRECTORIES,
   getOrThrowFromProcess,
   watchTask,
-  CopyTaskParameters,
-  mcaddonTask,
+  zipTask,
 } from "@minecraft/core-build-tasks";
-import path from "path";
+import { changelogTask, getPackageVersion, minifyTask, syncManifestTask } from "@lpsmods/mc-build";
 import fs from "fs";
-import JSON5 from "json5";
-
-function getManifestVersion(): string {
-  const manifestPath = path.resolve(__dirname, `./resource_packs/${projectName}/manifest.json`);
-  const manifest = JSON5.parse(fs.readFileSync(manifestPath, "utf8"));
-  const version = manifest.header?.version;
-  if (!version) {
-    throw new Error(`Missing header.version in ${manifestPath}`);
-  }
-  return version;
-}
+import path from "path";
+import { generateDefinitions } from "./build";
 
 setupEnvironment(path.resolve(__dirname, ".env"));
 const projectName = getOrThrowFromProcess("PROJECT_NAME");
-const projectVersion = getManifestVersion();
+const projectVersion = getPackageVersion();
+const resourcePackPath = path.resolve(__dirname, "resource_packs", projectName);
+const stagedResourcePackPath = path.resolve(__dirname, "dist", "staged_resource_packs", projectName);
+const mcpackPath = path.resolve(__dirname, "dist", "packages", `${projectName}-${projectVersion}.mcpack`);
 
-const resourcePackPath = `./resource_packs/${projectName}`;
+// Generate the project and in-game changelogs from changelog.json.
+task("changelog", changelogTask());
+task("generate", generateDefinitions);
 
-const copyTaskOptions: CopyTaskParameters = {
-  copyToResourcePacks: [resourcePackPath],
-  copyToBehaviorPacks: [],
-  copyToScripts: [],
-};
+// Stage a fresh copy of this resource-pack-only project.
+task("stage", () => {
+  fs.rmSync(stagedResourcePackPath, { recursive: true, force: true });
+  fs.mkdirSync(path.dirname(stagedResourcePackPath), { recursive: true });
+  fs.cpSync(resourcePackPath, stagedResourcePackPath, { recursive: true });
+});
 
-// Build
-task("build", copyTask(copyTaskOptions));
+// mc-build reads both pack paths; this project has one staged manifest.
+task("version", syncManifestTask({
+  rootDir: __dirname,
+  projectName,
+  directories: {
+    behaviorPack: stagedResourcePackPath,
+    resourcePack: stagedResourcePackPath,
+  },
+  version: projectVersion,
+}));
+task("minify", minifyTask(stagedResourcePackPath));
+
+// Prepare the staged resource pack and generate Minecraft definitions.
+task("build", series("stage", "version", "generate", "changelog", "minify"));
+
+// Bundle the prepared resource pack as a .mcpack.
+task("mcpack", series("build", zipTask(mcpackPath, [{ contents: [stagedResourcePackPath] }])));
 
 // Clean
 task("clean-local", cleanTask(DEFAULT_CLEAN_DIRECTORIES));
 task("clean-collateral", cleanCollateralTask(STANDARD_CLEAN_PATHS));
 task("clean", parallel("clean-local", "clean-collateral"));
 
-// Package only the resource pack as .mcpack
-mcaddonTask({
-  outputFile: `./dist/packages/${projectName}-${projectVersion}.mcaddon`,
-  copyToResourcePacks: [`./resource_packs/${projectName}`],
-  copyToBehaviorPacks: [],
-  copyToScripts: [],
-});
-
-// Only run resource-pack packaging
-task("mcpack", series("clean-local", "packRP"));
-
-// Local Deploy
-task(
-  "local-deploy",
-  watchTask(["resource_packs/**/*.{json,lang,png,tga,jpg,jpeg,ogg,wav}"], series("clean-local", "build")),
-);
+// Local deployment copies the resource pack to Minecraft's development packs.
+task("local-deploy", watchTask(
+  ["resource_packs/**/*.{json,lang,png,tga,jpg,jpeg,ogg,wav}"],
+  series("build", copyTask({
+    copyToResourcePacks: [stagedResourcePackPath],
+    copyToBehaviorPacks: [],
+    copyToScripts: [],
+  })),
+));

@@ -55,3 +55,10 @@ You can submit all issues and suggestions via [GitHub](https://github.com/lpsmod
 ### Where are the texture files inside the resource pack?
 
 The resource pack reads Minecraft's built-in textures so there is no need to add all the vanilla textures, however, this does add both debug textures from Java Edition.
+
+## LINKS
+
+- [Download](https://lpsmods.dev/projects/assets-plus)
+- [Wiki Page](https://docs.lpsmods.dev/assets-plus)
+- [License](https://license.lpsmods.dev)
+- [Bug Report](https://github.com/lpsmods/assets-plus/issues)

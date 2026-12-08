@@ -40,3 +40,27 @@ jobs:
         with:
           files: |
             ${{ steps.files.outputs.files }}
+
+      - name: Read add-on and game versions
+        id: package
+        run: |
+          node --env-file=.env <<'NODE'
+          const { appendFileSync } = require('node:fs');
+          const { VERSION, MINECRAFT_VERSION, GITHUB_OUTPUT } = process.env;
+
+          if (!VERSION || !MINECRAFT_VERSION) {
+            console.error('VERSION and MINECRAFT_VERSION must both be set.');
+            process.exit(1);
+          }
+
+          appendFileSync(GITHUB_OUTPUT, `version=${VERSION}\ngame_version=${MINECRAFT_VERSION}\n`);
+          NODE
+
+      - name: "Upload to CurseForge"
+        uses: itsmeow/curseforge-upload@v3
+        with:
+          file_path: "dist/packages/assets_plus-${{ steps.package.outputs.version }}.mcpack"
+          game_endpoint: "minecraft-bedrock"
+          game_versions: "Minecraft ${{ steps.package.outputs.game_version }}"
+          project_id: "931705"
+          token: "${{ secrets.CURSEFORGE_API_TOKEN }}"

@@ -2,49 +2,75 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.2] (26.33) - 7/21/2026
+## [2.0.3] - 2026-12-08
 
-### General
+Minecraft 26.70
+
+### Changed
+
+- Updated for Minecraft 26.70
+
+### Added
+
+- brittle_ice
+- packed_ice_bricks
+- chiseled_packed_ice
+- snow_bricks
+- polished_calcite_bricks
+- calcite_pillar
+- polished_calcite
+- chiseled_soulshale
+
+## [2.0.2] - 2026-07-21
+
+Minecraft 26.33
+
+### Changed
 
 - Updated for Minecraft 26.33
 
-## [2.0.1] (26.21) - 5/27/2026
+## [2.0.1] - 2026-05-27
 
-### General
+Minecraft 26.21
+
+### Changed
 
 - Updated for Minecraft 26.21
 - Now supports enabling Vibrant Visuals.
 - Fixed issues with some models.
 
-## [2.0.0] (1.21.114) - 10/24/2025
+## [2.0.0] - 2025-10-24
 
-> NOTE: This update is NOT backwards compatible and will break old installations.
+Minecraft 1.21.114
 
-### General
+### Changed
 
+- NOTE: This update is NOT backwards compatible and will break old installations.
 - Updated for 1.21.114
 
-### New
+### Added
 
 - Added 1.21.81 textures to `terrain_textures.json` and `item_textures.json`
 
-## [1.8.0] (1.21.50) - 12/13/2024
+## [1.8.0] - 2024-12-13
 
-### General
+Minecraft 1.21.50
+
+### Changed
 
 - Updated for 1.21.50
 
-### New
+### Added
 
 - Added 1.21.50 textures to `terrain_textures.json` and `item_textures.json`
 
-## [1.7.0] (1.21.44) - 11/19/2024
+## [1.7.0] - 2024-11-19
 
-### General
+Minecraft 1.21.44
 
-### Fixes
+### Fixed
 
 - Fixed the shrunken UV on the orentable trapdoor open model.
 - Added saplings to item textures.
@@ -55,9 +81,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - cube model (use `minecraft:geometry.full_block`)
 - cross model (use `minecraft:geometry.cross`)
 
-## [1.6.0] (1.20.51) - 12/27/2023
+## [1.6.0] - 2023-12-27
 
-### General
+Minecraft 1.20.51
+
+### Changed
 
 - Updated for 1.20.51
 
@@ -68,9 +96,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Replaced template_slab.inner and template_slab.outer with left and right rotations.
 - New terrain texture definitions for 1.21
 
-## [1.5.0] (1.20.12) - 7-21-2023
+## [1.5.0] - 2023-07-21
 
-### General
+Minecraft 1.20.12
+
+### Changed
 
 - Updated for 1.20.12
 - Fixed z-fighting issue with template_potted_cross
@@ -80,9 +110,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added new block, and item textures from 1.20
 - Added Calibrated Sculk Sensor, Flower Bed (aka Pink Petals), Sniffer Egg, Chiseled Bookshelf, and Pitcher Crop Bottom models.
 
-## [1.4.0] (1.19.80) 5-22-2023
+## [1.4.0] - 2023-05-22
 
-### General
+Minecraft 1.19.80
+
+### Changed
 
 - Updated pack icon.
 
@@ -93,9 +125,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added 1.19 % 1.20 block textures. see [Block Textures](docs/Block%20Textures) for more.
 - Added item textures. see [Item Textures](docs/Item%20Textures) for more.
 
-## [1.3.0] (1.19) 11-1-2022
+## [1.3.0] - 2022-11-01
 
-### General
+Minecraft 1.19
+
+### Changed
 
 - All JSON's are minimized to decrease file size.
 
@@ -104,7 +138,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added new block models.
 - Added more block texture atlas names.
 
-## [1.2.0] (1.19) 6-23-2022
+## [1.2.0] - 2022-06-23
+
+Minecraft 1.19
 
 ### Added
 
@@ -113,14 +149,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added 1.19 block textures. see [Block Textures](docs/Block%20Textures.md) for more.
 - Added item textures. see [Item Textures](docs/Item%20Textures.md) for more.
 
-## [1.1.0] (1.18) 12-20-2021
+## [1.1.0] - 2021-12-20
 
-### General
+Minecraft 1.18
+
+### Changed
 
 - Added some atlas names
 
-## [1.0.0] (1.17.3) 10-18-2021
+## [1.0.0] - 2021-10-18
 
-### General
+Minecraft 1.17.3
+
+### Changed
 
 - Initial Release

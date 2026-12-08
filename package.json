@@ -1,7 +1,9 @@
 {
   "name": "assets_plus",
+  "version": "2.0.3",
   "private": true,
   "devDependencies": {
+    "@lpsmods/mc-build": "^0.0.1",
     "@minecraft/core-build-tasks": "^5.7.0",
     "@typescript-eslint/eslint-plugin": "^8.60.0",
     "eslint-plugin-minecraft-linting": "^2.0.12",
@@ -11,6 +13,7 @@
     "typescript": "^5.0.2"
   },
   "scripts": {
+    "build": "just-scripts build",
     "lint": "just-scripts lint",
     "clean": "just-scripts clean",
     "local-deploy": "just-scripts local-deploy",
@@ -20,5 +23,9 @@
   },
   "dependencies": {
     "json5": "^2.2.3"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.27.7": true
   }
 }
