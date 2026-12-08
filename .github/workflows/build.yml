@@ -62,5 +62,6 @@ jobs:
           file_path: "dist/packages/assets_plus-${{ steps.package.outputs.version }}.mcpack"
           game_endpoint: "minecraft-bedrock"
           game_versions: "Minecraft ${{ steps.package.outputs.game_version }}"
+          display_name: "Assets+ ${{ steps.package.outputs.version }}"
           project_id: "931705"
           token: "${{ secrets.CURSEFORGE_API_TOKEN }}"
