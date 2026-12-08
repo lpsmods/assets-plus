@@ -11,14 +11,14 @@ import {
   watchTask,
   zipTask,
 } from "@minecraft/core-build-tasks";
-import { changelogTask, getPackageVersion, minifyTask, syncManifestTask } from "@lpsmods/mc-build";
+import { changelogTask, minifyTask, syncManifestTask } from "@lpsmods/mc-build";
 import fs from "fs";
 import path from "path";
 import { generateDefinitions } from "./build";
 
 setupEnvironment(path.resolve(__dirname, ".env"));
 const projectName = getOrThrowFromProcess("PROJECT_NAME");
-const projectVersion = getPackageVersion();
+const projectVersion = getOrThrowFromProcess("PROJECT_VERSION");
 const resourcePackPath = path.resolve(__dirname, "resource_packs", projectName);
 const stagedResourcePackPath = path.resolve(__dirname, "dist", "staged_resource_packs", projectName);
 const mcpackPath = path.resolve(__dirname, "dist", "packages", `${projectName}-${projectVersion}.mcpack`);

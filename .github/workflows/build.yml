@@ -46,14 +46,14 @@ jobs:
         run: |
           node --env-file=.env <<'NODE'
           const { appendFileSync } = require('node:fs');
-          const { VERSION, MINECRAFT_VERSION, GITHUB_OUTPUT } = process.env;
+          const { PROJECT_VERSION, MINECRAFT_VERSION, GITHUB_OUTPUT } = process.env;
 
-          if (!VERSION || !MINECRAFT_VERSION) {
-            console.error('VERSION and MINECRAFT_VERSION must both be set.');
+          if (!PROJECT_VERSION || !MINECRAFT_VERSION) {
+            console.error('PROJECT_VERSION and MINECRAFT_VERSION must both be set.');
             process.exit(1);
           }
 
-          appendFileSync(GITHUB_OUTPUT, `version=${VERSION}\ngame_version=${MINECRAFT_VERSION}\n`);
+          appendFileSync(GITHUB_OUTPUT, `version=${PROJECT_VERSION}\ngame_version=${MINECRAFT_VERSION}\n`);
           NODE
 
       - name: "Upload to CurseForge"
